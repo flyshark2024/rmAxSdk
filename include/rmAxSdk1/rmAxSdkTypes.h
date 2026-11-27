@@ -371,6 +371,7 @@ enum RcMessageId : std::uint32_t {
   RC_MSGID_TELEMETRY_UPDATED,  //回传被更新
   RC_MSGID_TELEMETRY_LOST,  //回传丢失
   RC_MSGID_TELEMETRY_RECOVER,  //回传恢复
+  RC_MSGID_COMM_RECOVER//通讯恢复
 };
 
 /** Message exchanged across the SDK boundary. */

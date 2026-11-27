@@ -36,7 +36,7 @@ enum class InitResult {
 };
 
 RMAXSDK_API std::string_view version() noexcept;
-RMAXSDK_API InitResult initialize(std::string appDataPath) noexcept;
+RMAXSDK_API InitResult initialize(std::string appDataPath,std::string usartPort="",int baudRate=921600) noexcept;
 // Asynchronously submits a message to the SDK input queue.
 RMAXSDK_API bool postMessage(SdkMessage message) noexcept;
 // Sets the output callback. Pass nullptr to clear it.
@@ -103,5 +103,5 @@ RMAXSDK_API void rcDeleteModel(std::string filePath) noexcept; // 删除模型�
 RMAXSDK_API int rcGetCurrentModelCfgIndex() noexcept; // 获取当前模型配置索引
 RMAXSDK_API std::list<rmaxSdk::RcModelDataUI> rcGetTemplateList() noexcept; // 获取模板列表
 RMAXSDK_API void rcModelToTemplate(std::string modelFile, std::string tempName) noexcept; // 模型保存为模板
-
+RMAXSDK_API void rcSaveCurrentModelToJsonFile() noexcept; // 保存当前模型配置到JSON文件
 } // namespace rmaxSdk
